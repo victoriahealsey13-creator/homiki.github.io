@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>В гостях у Хомика</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Тостер-уведомление (милое) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Хэдер -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🐹</div>
+      <div>
+        <div class="brand-title">В гостях у Хомика</div>
+        <div class="brand-sub">Розовая пастель • вкус • уют</div>
+      </div>
+    </div>
+
+    <nav class="topnav" aria-label="Навигация">
+      <a href="#story" class="nav-link">История</a>
+      <a href="#menu" class="nav-link">Блюда</a>
+      <a href="#drinks" class="nav-link">Напитки</a>
+      <a href="#game" class="nav-link">Мини-игра</a>
+    </nav>
+
+    <button class="cart-btn" id="cartOpenBtn" aria-haspopup="dialog" aria-controls="cartDrawer">
+      <span class="cart-icon">🧺</span>
+      <span>Корзина</span>
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-card">
+      <h1>Хомик рад тебя видеть! 🩷</h1>
+      <p>
+        Прокручивай вниз, выбирай вкусняшки, добавляй в корзину и напиши коммент.
+        А внизу — маленькая смешная игра, где Хомик будет “хомячить” настроение.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#story">Начать прогулку</a>
+        <button class="btn btn-ghost" id="surpriseBtn">Сюрприз Хомика ✨</button>
+      </div>
+
+      <div class="hero-hint">
+        <span class="spark">💫</span>
+        <span>Совет: нажми “Сюрприз Хомика” и он подскажет, что выбрать.</span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob pink"></div>
+      <div class="blob peach"></div>
+      <div class="hamstick">
+        <div class="ham-body">🐹</div>
+        <div class="ham-text">у Хомика всё вкусно!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- История -->
+  <section id="story" class="section">
+    <h2 class="section-title">Как появилось “уютное место” у Хомика</h2>
+
+    <div class="story-grid">
+      <div class="story-card">
+        <div class="story-step">
+          <div class="step-emoji">🌸</div>
+          <div>
+            <h3>Однажды Хомик решил…</h3>
+            <p>
+              “А давайте будет ресторан-подарок — чтобы у девушки появлялось улыбка
+              ещё до первого кусочка!”
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-step">
+          <div class="step-emoji">🫶</div>
+          <div>
+            <h3>Он всё продумал до хомячьего “ммм”</h3>
+            <p>
+              Блюда — как в любимом месте угощения, напитки — на любой вкус,
+              а корзина — чтобы было удобно собрать “мой идеальный заказ”.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-step">
+          <div class="step-emoji">💌</div>
+          <div>
+            <h3>И вот… подарок готов</h3>
+            <p>
+              Дальше ты просто выбираешь то, что хочется сегодня. Хомик уже тут,
+              держит салфетку и улыбается.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <div class="quote-bubble">“Хомик любит, когда ты выбираешь с сердцем 💗”</div>
+      <button class="btn btn-small" id="quoteBtn">показать ещё</button>
+    </div>
+  </section>
+
+  <!-- Меню блюд -->
+  <section id="menu" class="section">
+    <h2 class="section-title">Блюда от Хомика</h2>
+    <p class="section-sub">
+      Ты выбираешь — Хомик считает в корзине. Можно добавить свой вариант блюда.
+    </p>
+
+    <div class="menu-grid" id="foodGrid">
+      <article class="menu-card">
+        <div class="menu-title">Макароны с мясом</div>
+        <div class="menu-desc">Сытно, нежно и “хочу ещё”.</div>
+        <div class="menu-meta">
+          <span class="tag">тёплая классика</span>
+          <span class="price">Цена: <b>289 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Макароны с мясом" data-price="289">
+          + В корзину
+        </button>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-title">Омлет с помидорами</div>
+        <div class="menu-desc">Мягкий, сочный и очень по-домашнему.</div>
+        <div class="menu-meta">
+          <span class="tag">утро/уют</span>
+          <span class="price">Цена: <b>239 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Омлет с помидорами" data-price="239">
+          + В корзину
+        </button>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-title">Спагетти с сыром и курицей</div>
+        <div class="menu-desc">Сыр тянется — а значит, любовь рядом.</div>
+        <div class="menu-meta">
+          <span class="tag">хит</span>
+          <span class="price">Цена: <b>319 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Спагетти с сыром и курицей" data-price="319">
+          + В корзину
+        </button>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-title">Пельмени</div>
+        <div class="menu-desc">Классика, которая всегда “в точку”.</div>
+        <div class="menu-meta">
+          <span class="tag">уют на тарелке</span>
+          <span class="price">Цена: <b>279 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Пельмени" data-price="279">
+          + В корзину
+        </button>
+      </article>
+    </div>
+
+    <div class="custom-food">
+      <h3 class="custom-title">А ещё “на твой выбор” 🐹</h3>
+      <div class="custom-row">
+        <input id="customFoodName" class="input" type="text" maxlength="60" placeholder="Например: салат с курицей или борщ"/>
+        <button class="btn btn-primary" id="addCustomFoodBtn">Добавить</button>
+      </div>
+      <div class="help">* Можно написать любое блюдо — Хомик запишет его в корзину.</div>
+    </div>
+  </section>
+
+  <!-- Напитки -->
+  <section id="drinks" class="section">
+    <h2 class="section-title">Напитки (на выбор Хомика)</h2>
+
+    <div class="menu-grid" id="drinksGrid">
+      <article class="menu-card">
+        <div class="menu-title">Чай</div>
+        <div class="menu-desc">Тёплый, спокойный, “давай обнимемся”.</div>
+        <div class="menu-meta">
+          <span class="tag">уютно</span>
+          <span class="price">Цена: <b>99 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Чай" data-price="99">+ В корзину</button>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-title">Кофе</div>
+        <div class="menu-desc">Ароматный, бодрый, но всё равно милый.</div>
+        <div class="menu-meta">
+          <span class="tag">пинк-энергия</span>
+          <span class="price">Цена: <b>149 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Кофе" data-price="149">+ В корзину</button>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-title">Вода</div>
+        <div class="menu-desc">Свежесть для счастливого дня.</div>
+        <div class="menu-meta">
+          <span class="tag">лёгкость</span>
+          <span class="price">Цена: <b>49 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Вода" data-price="49">+ В корзину</button>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-title">Вино</div>
+        <div class="menu-desc">Немного романтики — как раз в меру.</div>
+        <div class="menu-meta">
+          <span class="tag">романтика</span>
+          <span class="price">Цена: <b>399 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Вино" data-price="399">+ В корзину</button>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-title">Пиво</div>
+        <div class="menu-desc">Пусть будет весело — Хомик за улыбки.</div>
+        <div class="menu-meta">
+          <span class="tag">веселье</span>
+          <span class="price">Цена: <b>249 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Пиво" data-price="249">+ В корзину</button>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-title">Сладкий “секретный”</div>
+        <div class="menu-desc">Не вопрос: “что это?” — а “хочется ли?”.</div>
+        <div class="menu-meta">
+          <span class="tag">сюрприз</span>
+          <span class="price">Цена: <b>129 ₽</b></span>
+        </div>
+        <button class="add-btn" data-item="Сладкий “секретный”" data-price="129">+ В корзину</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Корзина (drawer) -->
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Корзина">
+    <div class="cart-header">
+      <div class="cart-title">
+        <span class="cart-icon">🧺</span>
+        <b>Твоя корзина</b>
+      </div>
+      <button class="icon-btn" id="cartCloseBtn" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="cart-body">
+      <div id="cartEmpty" class="empty-state">
+        Корзина пока пустая…<br/>
+        Давай угостим Хомика вкусняшкой? 🐹🩷
+      </div>
+
+      <div id="cartItems" class="cart-items" aria-live="polite"></div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="cart-total-row">
+        <span>Итого</span>
+        <b id="cartTotal">0 ₽</b>
+      </div>
+
+      <div class="comment-block">
+        <label for="orderComment" class="label">Комментарий к заказу (написать можно милоту тоже 💗)</label>
+        <textarea id="orderComment" class="textarea" rows="3" placeholder="Например: “хочу, чтобы всё было максимально уютно”"></textarea>
+      </div>
+
+      <button class="btn btn-primary cart-checkout" id="checkoutBtn">
+        Отправить “хомячью заявку” 💌
+      </button>
+
+      <div class="small-note" id="checkoutNote"></div>
+    </div>
+  </aside>
+
+  <!-- Мини-игра -->
+  <section id="game" class="section game-section">
+    <h2 class="section-title">Мини-игра с Хомиком: “Собери крошки” 🐹✨</h2>
+    <p class="section-sub">
+      Задача: нажимай на “крошки”, пока Хомик не устал.
+      Чем дольше играешь — тем больше баллов.
+    </p>
+
+    <div class="game-grid">
+      <div class="game-panel">
+        <div class="game-top">
+          <div class="stat">
+            <div class="stat-label">Счёт</div>
+            <div class="stat-value" id="score">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Осталось времени</div>
+            <div class="stat-value" id="timeLeft">20</div>
+          </div>
+        </div>
+
+        <div class="game-board" id="gameBoard" aria-label="Игровое поле">
+          <!-- крошки появляются тут -->
+        </div>
+
+        <div class="game-actions">
+          <button class="btn btn-primary" id="startGameBtn">Старт</button>
+          <button class="btn btn-ghost" id="resetGameBtn">Сброс</button>
+        </div>
+
+        <div class="game-hint">
+          <span class="spark">💡</span>
+          <span>Подсказка: иногда появляется “золотая крошка” — за неё больше очков.</span>
+        </div>
+      </div>
+
+      <div class="game-side">
+        <div class="side-card">
+          <div class="side-title">Мини-романтика</div>
+          <p class="side-text">
+            Если хочешь — после игры можно добавить к заказу напиток “Сладкий “секретный””.
+            Хомик уверен: это будет идеально.
+          </p>
+          <button class="btn btn-small btn-secondary" id="addSecretDrinkBtn">
+            + Добавить напиток
+          </button>
+        </div>
+
+        <div class="side-card">
+          <div class="side-title">Милые достижения</div>
+          <p class="side-text" id="achText">Пока достижений нет 😺</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>Сделано с теплом и пастелью 🩷</div>
+      <div class="footer-sub">В гостях у Хомика — вкусно, мило и немного смешно.</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
